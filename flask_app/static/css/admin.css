@@ -1,299 +1,232 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
 body {
-    background: url('/static/img/neon-barber.jpg') no-repeat center center fixed;
-    background-size: cover;
-    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-    color: rgb(12, 11, 11);
+    background: linear-gradient(135deg, #0a0a0a 0%, #141414 50%, #0a0a0a 100%);
+    font-family: "Poppins", sans-serif;
+    color: #f0f0f0;
     margin: 0;
     padding: 0;
     min-height: 100vh;
 }
 
-/* ============================
-   NAV BAR ADMIN
-============================ */
-
+/* NAV BAR ADMIN */
 .admin-nav {
-    position: fixed;
-    top: 0;
-    left: 1500px;
-    width: 100%;
     backdrop-filter: blur(12px);
-    background: rgba(0, 0, 0, 0.45);
+    background: rgba(10, 10, 10, 0.9);
     padding: 12px 25px;
     display: flex;
-    justify-content: space-around;
+    justify-content: flex-end;
     align-items: center;
-    z-index: 999;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 
-.admin-nav .left .logo {
-    font-weight: bold;
-    font-size: 20px;
-    margin-right: 15px;
-    color: #fff;
-}
-
-.admin-nav .nav-link {
-    margin-right: 15px;
-    color: #ccc;
-    text-decoration: none;
-}
-
-.admin-nav .nav-link:hover,
-.admin-nav .nav-link.active {
-    color: #15fa05;
-}
-
-/* ============================
-   CARDS — DASHBOARD
-============================ */
-
+/* CARDS */
 .dashboard-stat-card {
-    background: #000 !important;
-    border-radius: 20px;
+    background: rgba(20, 20, 20, 0.95) !important;
+    border-radius: 16px;
     padding: 25px 20px;
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.6);
-    color: #fefafa !important;
-    transition: transform .2s ease, box-shadow .2s ease;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    color: #fff !important;
+    transition: all 0.3s ease;
 }
 
 .dashboard-stat-card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.75);
+    transform: translateY(-4px);
+    border-color: rgba(196, 30, 58, 0.4);
+    box-shadow: 0 8px 30px rgba(196, 30, 58, 0.15);
 }
 
 .stat-title {
-    font-size: 1rem;
+    font-size: 0.9rem;
     font-weight: 600;
-    color: #e6e6e6 !important;
+    color: #999 !important;
+    text-transform: uppercase;
+    letter-spacing: 1px;
 }
 
 .stat-value {
     font-size: 2.6rem;
-    font-weight: 900;
+    font-weight: 800;
     color: white !important;
 }
 
-/* ============================
-   GLASS CARD
-============================ */
-
+/* GLASS CARD */
 .glass-card {
-    background: rgba(0, 0, 0, 0.55);
+    background: rgba(20, 20, 20, 0.9);
     border-radius: 16px;
     backdrop-filter: blur(14px);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    color: #f8f5f5;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #f0f0f0;
     padding: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
 }
 
 .glass-subcard {
-    background: rgba(251, 249, 249, 0.08);
+    background: rgba(255, 255, 255, 0.05);
     border-radius: 12px;
     padding: 15px;
 }
 
-/* ============================
-   TITULOS
-============================ */
-
+/* TITLES */
 .section-title,
 .card-title,
-h2,
-h3,
-h4 {
-    color: #2bf907 !important;
-    font-weight: bold;
-    margin-top: 50px;
+h2, h3, h4 {
+    color: #fff !important;
+    font-weight: 700;
 }
 
-.cascade-title,
-h3 {
-    color: #2bf907 !important;
-    font-weight: bold;
-}
-
-/* ============================
-   TABLAS
-============================ */
-
-.glass-table {
-    background: rgba(0, 0, 0, 0.2) !important;
-}
-
+/* TABLES */
 .table-dark th {
-    background-color: rgba(255, 255, 255, 0.08) !important;
-    color: #bbb !important;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    background-color: rgba(255, 255, 255, 0.05) !important;
+    color: #999 !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
 }
 
 .table-dark td {
-    background: rgba(255, 255, 255, 0.03) !important;
-    color: #f3f3f3 !important;
-    border-color: rgba(255, 255, 255, 0.08);
+    background: transparent !important;
+    color: #ddd !important;
+    border-color: rgba(255, 255, 255, 0.05);
 }
 
 .table-hover tbody tr:hover {
-    background: rgba(255, 255, 255, 0.12) !important;
+    background: rgba(196, 30, 58, 0.08) !important;
 }
 
 .table img {
     border-radius: 10px;
-    border: 2px solid rgba(255, 255, 255, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.1);
 }
 
-/* ============================
-   MODALES
-============================ */
-
+/* MODALS */
 .glass-modal {
+    background: rgba(20, 20, 20, 0.98) !important;
     backdrop-filter: blur(18px) !important;
-    background: rgba(40, 40, 40, 0.5) !important;
-    color: rgb(252, 248, 248) !important;
+    color: #f0f0f0 !important;
+    border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .glass-modal .modal-header,
 .glass-modal .modal-footer {
-    border: none !important;
+    border-color: rgba(255, 255, 255, 0.08) !important;
 }
 
 .glass-modal select,
 .glass-modal input {
-    background: rgba(255, 255, 255, 0.15) !important;
+    background: rgba(255, 255, 255, 0.08) !important;
     color: white;
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.15);
 }
 
-/* 
-INPUTS / FORMULARIOS
- */
-
+/* INPUTS */
 input.form-control,
 select.form-select,
 textarea.form-control {
-    background: rgba(255, 255, 255, 0.13);
-    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
     color: white;
+    border-radius: 10px;
+    padding: 10px 14px;
 }
 
 input.form-control:focus,
 select.form-select:focus {
-    background: rgba(255, 255, 255, 0.18);
-    border-color: #00c3ff !important;
+    background: rgba(255, 255, 255, 0.12);
+    border-color: #c41e3a !important;
     color: white;
-    box-shadow: none !important;
+    box-shadow: 0 0 0 3px rgba(196, 30, 58, 0.2) !important;
 }
 
-/*
-    BOTONES
-*/
-
+/* BUTTONS */
 .btn {
     border-radius: 10px !important;
-    font-weight: 500;
+    font-weight: 600;
+    transition: all 0.2s;
 }
 
 .btn-primary {
-    background: #008cff;
+    background: #c41e3a;
     border: none;
+    color: #fff;
 }
 
 .btn-primary:hover {
-    background: #0a7fe6;
+    background: #a01830;
 }
 
 .btn-success {
-    background: #18c964;
+    background: #c41e3a;
     border: none;
+    color: #fff;
 }
 
 .btn-success:hover {
-    background: #0db157;
+    background: #a01830;
 }
 
 .btn-danger {
-    background: #e5484d;
+    background: #8b0000;
     border: none;
 }
 
 .btn-danger:hover {
-    background: #d33b40;
+    background: #6b0000;
 }
 
 .btn-warning {
-    background: #f5a524;
+    background: #555;
     border: none;
+    color: #fff;
 }
 
 .btn-warning:hover {
-    background: #e69716;
+    background: #777;
+    color: #fff;
 }
 
-.btn-volver-pro {
-    background: rgba(255, 255, 255, 0.12);
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    color: white;
-    padding: 8px 18px;
-    border-radius: 10px;
-    transition: 0.2s ease-in-out;
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #ccc;
 }
 
-.btn-volver-pro:hover {
-    background: rgba(255, 255, 255, 0.2);
-    transform: scale(1.05);
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
 }
 
-.btn-nuevo-pro {
-    background: #15d37f;
-    border: none;
-    color: #fff !important;
-    padding: 8px 18px;
-    border-radius: 10px;
-    transition: 0.2s;
-}
-
-.btn-nuevo-pro:hover {
-    background: #10b56a;
-    transform: scale(1.05);
-}
-
-.shadow-soft {
+/* FORM CARD */
+.form-card {
+    background: rgba(20, 20, 20, 0.95);
+    border-radius: 16px;
+    padding: 25px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
 }
 
-/*
-    FORM EDITAR PRODUCTO
- */
-
-.form-card {
-    background: #111;
-    border-radius: 16px;
-    padding: 25px;
-    border: 1px solid rgba(255,255,255,0.12);
-    box-shadow: 0 6px 25px rgba(0,0,0,0.6);
-}
-
 .form-label {
-    color: #d4ffd9;
+    color: #ccc;
     font-weight: 600;
+    font-size: 0.9rem;
 }
 
 .form-control,
 .form-select {
-    background: #1a1a1a !important;
-    border: 1px solid rgba(255,255,255,0.25) !important;
-    color: rgb(14, 14, 14) !important;
+    background: rgba(255, 255, 255, 0.06) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    color: #fff !important;
     border-radius: 10px !important;
     padding: 10px 14px;
 }
 
 .form-control:focus,
 .form-select:focus {
-    background: #222 !important;
-    border-color: #15fa05 !important;
-    box-shadow: 0 0 10px rgba(21,250,5,0.4) !important;
+    background: rgba(255, 255, 255, 0.1) !important;
+    border-color: #c41e3a !important;
+    box-shadow: 0 0 0 3px rgba(196, 30, 58, 0.2) !important;
 }
 
 textarea.form-control {
@@ -301,7 +234,6 @@ textarea.form-control {
     resize: vertical;
 }
 
-.text-info {
-    color: #15fa05 !important;
-    opacity: 0.85;
+.shadow-soft {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
 }

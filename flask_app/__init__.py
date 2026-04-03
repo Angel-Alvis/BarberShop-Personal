@@ -1,8 +1,9 @@
+import os
 from flask import Flask
 from flask_bcrypt import Bcrypt
 
 app = Flask(__name__)
-app.secret_key = "Alex"
+app.secret_key = os.environ.get("SECRET_KEY", os.urandom(32).hex())
 
 bcrypt = Bcrypt(app)
 
@@ -21,6 +22,6 @@ def iniciar_scheduler():
     scheduler.start()
     print(">>> Scheduler iniciado correctamente.")
 
-# Evita doble ejecución en modo debug
-if __name__ != "__main__":
+# Evita doble ejecución en modo debug (werkzeug reloader)
+if os.environ.get("WERKZEUG_RUN_MAIN") == "true" or not app.debug:
     iniciar_scheduler()

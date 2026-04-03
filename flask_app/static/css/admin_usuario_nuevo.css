@@ -1,39 +1,37 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
 
 body {
-    background: url('/static/img/fondousu.jpg') no-repeat center center fixed;
-    background-size: cover;
+    background: linear-gradient(135deg, #0a0a0a 0%, #141414 50%, #0a0a0a 100%);
     font-family: "Poppins", sans-serif;
     margin: 0;
     min-height: 100vh;
-    color: #f7f3f3;
+    color: #f0f0f0;
 }
-.admin-nav {
 
+.admin-nav {
     backdrop-filter: blur(10px);
     padding: 12px 25px;
     display: flex;
 }
+
 .glass-card {
-    background: rgba(255, 255, 255, 0.08);
+    background: rgba(20, 20, 20, 0.9);
     backdrop-filter: blur(15px);
-    border-radius: 18px;
-
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
-
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 4px 25px rgba(0, 0, 0, 0.4);
     color: #fff;
 }
 
-
 label {
-    color: #dcdcdc;
+    color: #ccc;
     font-weight: 500;
 }
 
 .form-control,
 .form-select {
-    background: rgba(0, 0, 0, 0.25) !important;
-    border: 1px solid rgba(255, 255, 255, 0.20) !important;
+    background: rgba(255, 255, 255, 0.06) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
     color: #fff !important;
     border-radius: 10px;
     transition: 0.2s ease;
@@ -41,47 +39,38 @@ label {
 
 .form-control:focus,
 .form-select:focus {
-    background: rgba(0, 0, 0, 0.45) !important;
-    border-color: #8ef57a !important;
-    box-shadow: 0 0 12px rgba(142, 245, 122, 0.55) !important;
+    background: rgba(255, 255, 255, 0.1) !important;
+    border-color: #c41e3a !important;
+    box-shadow: 0 0 0 3px rgba(196, 30, 58, 0.2) !important;
 }
 
-
 .btn-success {
-    background-color: #8ef57a !important;
-    border-color: #8ef57a !important;
-    color: #000 !important;
+    background-color: #c41e3a !important;
+    border-color: #c41e3a !important;
+    color: #fff !important;
     font-weight: 600;
     border-radius: 10px;
-    transition: 0.2s ease;
 }
 
 .btn-success:hover {
-    filter: brightness(1.15);
+    background-color: #a01830 !important;
+    border-color: #a01830 !important;
 }
 
 .btn-outline-secondary {
-    border-color: #ccc !important;
-    color: #eee !important;
+    border-color: #555 !important;
+    color: #ccc !important;
     border-radius: 10px;
-    display: flex;
-   
 }
 
 .btn-outline-secondary:hover {
-    background: rgba(255, 255, 255, 0.2) !important;
+    background: rgba(255, 255, 255, 0.1) !important;
 }
-
 
 @media (max-width: 768px) {
     .admin-nav {
         flex-direction: column;
         text-align: center;
-    }
-
-    .admin-nav h2 {
-        order: -1;
-        margin-bottom: 10px;
     }
 
     .glass-card {

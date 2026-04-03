@@ -8,8 +8,8 @@ from flask_app.models.horario_barbero import HorarioBarbero
 
 def obtener_semana(fecha: date):
     hoy = date.today()
-    inicio_semana = hoy - timedelta(days=hoy.weekday()) # Lunes
-    return [inicio_semana + timedelta(days=i) for i in range(7)]
+    inicio_semana = hoy - timedelta(days=hoy.weekday())  # Lunes
+    return [inicio_semana + timedelta(days=i) for i in range(6)]  # Lunes-Sabado
 
 
 
@@ -52,6 +52,8 @@ def agendar_cita():
     semana = {}
     fechas = []
 
+    ahora = datetime.now()
+
     for i, dia in enumerate(dias):
         fecha_real = dias_semana[i].strftime("%Y-%m-%d")
         fechas.append(fecha_real)
@@ -62,58 +64,29 @@ def agendar_cita():
             "dia": dia
         })
 
-        # Agregamos la fecha a cada horario
+        # Agregamos la fecha a cada horario, marcando pasados como reservados
         lista_horarios = []
         for horario in horarios:
+            es_pasado = False
+            if dias_semana[i] < ahora.date():
+                es_pasado = True
+            elif dias_semana[i] == ahora.date():
+                try:
+                    hora_fin = datetime.strptime(horario.hora_fin, "%H:%M:%S").time()
+                    if hora_fin <= ahora.time():
+                        es_pasado = True
+                except ValueError:
+                    pass
+
             lista_horarios.append({
                 "id": horario.id,
                 "hora_inicio": horario.hora_inicio,
                 "hora_fin": horario.hora_fin,
-                "reservado": horario.reservado,
+                "reservado": horario.reservado or es_pasado,
                 "fecha": fecha_real
             })
 
         semana[dia] = lista_horarios
-
-
-    # hoy = datetime.now().date()
-    # inicio_semana, fin_semana = obtener_semana(hoy)
-
-    # dias_es = ["Lunes", "Martes", "Miércoles",
-    #            "Jueves", "Viernes", "Sábado", "Domingo"]
-    # dias = []
-
-    # for i in range(7):
-    #     fecha = inicio_semana + timedelta(days=i)
-    #     fecha_str = fecha.strftime("%Y-%m-%d")
-
-    #     horas = []
-    #     for h in range(8, 18):  # 8am–5pm
-    #         hora_txt = f"{h:02d}:00"
-
-    #         ocupado = Cita.existe_solapamiento({
-    #             "peluquero_id": peluquero_id,
-    #             "fecha": fecha_str,
-    #             "hora": hora_txt,
-    #             "duracion_minutos": 30
-    #         })
-
-    #         horas.append({
-    #             "hora": hora_txt,
-    #             "ocupado": ocupado
-    #         })
-
-    #     dias.append({
-    #         "fecha": fecha_str,
-    #         "dia": dias_es[i],
-    #         "horas": horas
-    #     })
-
-    # semana = {
-    #     "inicio": inicio_semana.strftime("%Y-%m-%d"),
-    #     "fin": fin_semana.strftime("%Y-%m-%d"),
-    #     "dias": dias
-    # }
 
     return render_template(
         "citas_semanal.html",
@@ -131,45 +104,52 @@ def procesar_cita():
     if "usuario_id" not in session:
         return redirect("/logout")
 
+    peluquero_id = request.form.get("peluquero_id")
+    fecha = request.form.get("fecha")
+    hora_inicio = request.form.get("hora_inicio")
+    hora_fin = request.form.get("hora_fin")
+    horario_id = request.form.get("horario_id")
+
+    if not peluquero_id or not fecha or not hora_inicio or not horario_id:
+        flash("Debe seleccionar fecha y hora", "error")
+        return redirect(f"/citas/agendar?peluquero_id={peluquero_id}")
+
     data = {
         "usuario_id": session["usuario_id"],
-        "peluquero_id": request.form["peluquero_id"],
-        "fecha": request.form["fecha"],
-        "hora": f'{request.form["hora_inicio"]} - {request.form["hora_fin"]}',
+        "peluquero_id": peluquero_id,
+        "fecha": fecha,
+        "hora": f'{hora_inicio} - {hora_fin}',
         "estado": "pendiente",
-        "horario_id": request.form["horario_id"],
+        "horario_id": horario_id,
         "notas": request.form.get("notas", ""),
     }
 
-    # if not data["fecha"] or not data["hora"]:
-    #     flash("Debe seleccionar fecha y hora", "error")
-    #     return redirect(f"/citas/agendar?peluquero_id={data['peluquero_id']}")
-
-    # if Cita.existe_solapamiento(data):
-    #     flash("El barbero ya tiene una cita en ese horario", "error")
-    #     return redirect(f"/citas/agendar?peluquero_id={data['peluquero_id']}")
-
     Cita.crear(data)
-    
-    HorarioBarbero.reservar({"id": request.form["horario_id"]})
+
+    HorarioBarbero.reservar({"id": horario_id})
 
     flash("Cita creada correctamente", "success")
     return redirect("/citas/mis-citas")
 
 
-@app.route('/citas/cancelar/<int:id>')
+@app.route('/citas/cancelar/<int:id>', methods=['POST'])
 def cancelar_cita(id):
     if "usuario_id" not in session:
         return redirect("/logout")
-    
+
     cita = Cita.obtener_por_id({"id": id})
+
+    if not cita or cita.usuario_id != session["usuario_id"]:
+        flash("No se puede cancelar esta cita", "error")
+        return redirect("/citas/mis-citas")
 
     Cita.cancelar({
         "id": id,
         "motivo": "Cancelada por el usuario"
     })
 
-    HorarioBarbero.liberar({"id": cita.horario_id})
+    if cita.horario_id:
+        HorarioBarbero.liberar({"id": cita.horario_id})
 
     flash("La cita ha sido cancelada", "success")
     return redirect("/citas/mis-citas")

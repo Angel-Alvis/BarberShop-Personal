@@ -1,11 +1,8 @@
 from flask_app import app
-from flask import render_template, redirect, request, session, flash, url_for
+from flask import render_template, redirect, request, flash, url_for
 from flask_app.models.horario_barbero import HorarioBarbero
 from flask_app.models.peluquero import Peluquero
-
-
-def is_admin():
-    return 'usuario_id' in session and session.get('rol') == 'admin'
+from flask_app.controllers.usuarios import is_admin
 
 
 @app.route("/admin/horarios")

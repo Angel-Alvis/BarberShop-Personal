@@ -5,51 +5,58 @@
     align-items: center;
 }
 
-.btn-danger{
-    background-color: #634775;
+.btn-danger {
+    background-color: #c41e3a;
+    border: none;
 }
 
-.btn-danger:hover{
-    background-color: #5c49dc;
+.btn-danger:hover {
+    background-color: #a01830;
 }
 
-.btn-primary{
-    background-color: #5c49dc;
-}
-.btn-primary:hover{
-    background-color: #634775;
+.btn-primary {
+    background-color: #c41e3a;
+    border: none;
 }
 
-.bg-primary{
-    background-color: #3dfb04 !important;
-    color:#5c49dc
+.btn-primary:hover {
+    background-color: #a01830;
 }
 
-.bg-secondary{
-    background-color: #5c49dc !important;
-}
-
-.btn-sm{
-    background-color: red;
+.bg-primary {
+    background-color: #c41e3a !important;
     color: #fff;
-    border-radius: 1px solid red;
 }
 
-.btn-sm:hover{
-    background-color: #ff4d4d;
-    color:#ffffff;
-    border-radius: 1px solid #ff4d4d;
+.bg-secondary {
+    background-color: #333 !important;
 }
 
-.editar{
-    background-color: #634775;
+.btn-sm {
     color: #fff;
-    border-radius: 1px solid #634775;
 }
 
-.editar:hover{
-    background-color: #5c49dc;
-    color:#ffffff;
-    border-radius: 1px solid #5c49dc;
+.btn-sm:hover {
+    color: #ffffff;
 }
 
+.editar {
+    background-color: #555;
+    color: #fff;
+}
+
+.editar:hover {
+    background-color: #777;
+    color: #ffffff;
+}
+
+.btn-warning {
+    background-color: #555;
+    border: none;
+    color: #fff;
+}
+
+.btn-warning:hover {
+    background-color: #777;
+    color: #fff;
+}

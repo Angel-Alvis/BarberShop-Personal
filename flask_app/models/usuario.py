@@ -81,8 +81,3 @@ class Usuario:
         result = connectToMySQL(cls.db).query_db(query)
         return result[0]["total"] if result else 0
 
-    @classmethod
-    def contar_pendientes(cls):
-        query = "SELECT COUNT(id) AS total FROM pedidos WHERE estado = 'pendiente';"
-        result = connectToMySQL(cls.db).query_db(query)
-        return result[0]["total"] if result else 0

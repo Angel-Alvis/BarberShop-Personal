@@ -1,7 +1,13 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
 .login-body {
-    background: url("../img/baner.png") no-repeat center center fixed;
-    background-size: cover;
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0a0a0a 100%);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -10,67 +16,106 @@
 }
 
 .register-body {
-    background: url("../img/baner2.png") no-repeat center center fixed;
-    background-size: cover;
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0a0a0a 100%);
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
+    min-height: 100vh;
     font-family: "Poppins", sans-serif;
+    padding: 20px;
 }
 
 .login-card {
-    width: 25rem;
-    background: rgba(141, 28, 170, 0.55);
+    width: 420px;
+    background: rgba(20, 20, 20, 0.95);
     backdrop-filter: blur(12px);
     border-radius: 20px;
-    padding: 2rem;
+    padding: 2.5rem;
     color: #ffffff;
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(200, 30, 30, 0.3);
     animation: fadeIn 0.8s ease;
 }
-/* Inputs*/
+
+.login-card h3,
+.register-card h3 {
+    color: #fff;
+    font-size: 1.8rem;
+    letter-spacing: 1px;
+}
+
 .form-control {
     border-radius: 12px;
-    padding: 0.8rem;
-    border: none;
+    padding: 0.85rem 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    transition: all 0.3s;
 }
-/*Botón ingresar*/
+
+.form-control:focus {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: #c41e3a;
+    color: #fff;
+    box-shadow: 0 0 0 3px rgba(196, 30, 58, 0.25);
+}
+
+.form-control::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+label {
+    color: #ccc;
+    font-weight: 500;
+    font-size: 0.9rem;
+    margin-bottom: 4px;
+}
+
 .btn-primary {
-    background: #5c49dc;
+    background: #c41e3a;
     border: none;
     border-radius: 12px;
-    padding: 0.8rem;
-    font-weight: bold;
-    transition: 0.3s;
+    padding: 0.85rem;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.5px;
+    transition: all 0.3s;
+    color: #fff;
 }
 
 .btn-primary:hover {
-    background: #634775;
-    transform: scale(1.03);
+    background: #a01830;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(196, 30, 58, 0.4);
 }
 
-/* Link  que direcciona a el registro*/
 a {
-    color: #ffffff;
+    color: #e85d75;
     text-decoration: none;
+    transition: color 0.2s;
 }
 
 a:hover {
+    color: #fff;
     text-decoration: underline;
 }
-/* tarjeta del registro*/
+
 .register-card {
-    width: 32rem;
-    background: rgba(77, 76, 76, 0.8);
+    width: 460px;
+    background: rgba(20, 20, 20, 0.95);
     backdrop-filter: blur(10px);
     border-radius: 20px;
-    padding: 2rem;
+    padding: 2.5rem;
     color: #fff;
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(200, 30, 30, 0.3);
     animation: fadeIn 0.8s ease;
 }
-/*Animación */
+
+hr {
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
 @keyframes fadeIn {
     from { opacity: 0; transform: translateY(20px); }
     to   { opacity: 1; transform: translateY(0); }

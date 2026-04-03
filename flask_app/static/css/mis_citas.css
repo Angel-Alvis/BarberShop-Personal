@@ -1,131 +1,115 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
 
 body {
-    background: url('/static/img/fondousu.jpg') no-repeat center center fixed;
-    background-size: cover;
-    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-    color: rgb(6, 6, 6);
+    background: linear-gradient(135deg, #0a0a0a 0%, #141414 50%, #0a0a0a 100%);
+    font-family: "Poppins", sans-serif;
+    color: #f0f0f0;
     margin: 0;
     padding: 0;
     min-height: 100vh;
 }
 
 .admin-nav {
-
-  backdrop-filter: blur(10px);
-  padding: 12px 25px;
-  display: flex;
-  justify-content: flex-end; 
+    backdrop-filter: blur(10px);
+    padding: 12px 25px;
+    display: flex;
+    justify-content: flex-end;
 }
-  
-  /*
-     TARJETA PRINCIPAL
- */
-  .glass-card {
-    background: rgba(255, 255, 255, 0.06);
-    border-radius: 18px;
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+
+/* MAIN CARD */
+.glass-card {
+    background: rgba(20, 20, 20, 0.9);
+    border-radius: 16px;
+    box-shadow: 0 4px 25px rgba(0, 0, 0, 0.4);
     backdrop-filter: blur(15px);
     border: 1px solid rgba(255, 255, 255, 0.08);
-  }
-  
-  /* Título sección */
-  .section-title {
-    color: #8ef57a;
+}
+
+.section-title {
+    color: #fff;
     font-weight: 700;
     margin-bottom: 25px;
-    text-align: left;
-  }
-  
-  .section-title i {
+}
+
+.section-title i {
     margin-right: 8px;
-  }
-  
-  /* 
-     TARJETAS DE CITAS
-  */
-  .glass-subcard {
-    background: rgba(255, 255, 255, 0.08);
+    color: #c41e3a;
+}
+
+/* CITA CARDS */
+.glass-subcard {
+    background: rgba(255, 255, 255, 0.05);
     border-radius: 14px;
     padding: 18px;
     transition: transform 0.15s ease, box-shadow 0.2s ease;
-    border: 1px solid rgba(255, 255, 255, 0.09);
-  }
-  
-  .glass-subcard:hover {
+    border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.glass-subcard:hover {
     transform: translateY(-3px);
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
-  }
-  
-  /* Texto interno */
-  .glass-subcard h5,
-  .glass-subcard h6 {
-    color: #060606;
-  }
-  
-  .text-muted {
-    color: #040404 !important;
-  }
-  
-  /* 
-      BADGES PERSONALIZADOS
-   */
-  .badge.bg-success {
-    background-color: #7aff9c !important;
-    color: #000 !important;
-    font-weight: 600;
-  }
-  
-  .badge.bg-warning {
-    background-color: #ffe46b !important;
-    color: #000 !important;
-    font-weight: 600;
-  }
-  
-  /*
-      BOTONES
-   */
-  .btn-outline-danger {
-    border-color: #ff6161 !important;
-    color: #ff7474 !important;
-    transition: 0.2s ease;
-  }
-  
-  .btn-outline-danger:hover {
-    background: #ff4747 !important;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    border-color: rgba(196, 30, 58, 0.3);
+}
+
+.glass-subcard h5,
+.glass-subcard h6 {
+    color: #fff;
+}
+
+.text-muted {
+    color: #999 !important;
+}
+
+/* BADGES */
+.badge.bg-success {
+    background-color: #28a745 !important;
     color: #fff !important;
-  }
-  
-  /* Botón volver */
-  .btn-success {
-    background-color: #8ef57a !important;
-    border-color: #8ef57a !important;
+    font-weight: 600;
+}
+
+.badge.bg-warning {
+    background-color: #d4a017 !important;
     color: #000 !important;
     font-weight: 600;
+}
+
+/* BUTTONS */
+.btn-outline-danger {
+    border-color: #c41e3a !important;
+    color: #e85d75 !important;
     transition: 0.2s ease;
-  }
-  
-  .btn-success:hover {
-    filter: brightness(1.1);
-  }
-  
-  /* 
-     ESTADO: NO HAY CITAS
- */
-  .text-center i {
-    color: #8ef57a;
-  }
-  
-  /* 
-      RESPONSIVE
-  */
-  @media (max-width: 768px) {
+}
+
+.btn-outline-danger:hover {
+    background: #c41e3a !important;
+    color: #fff !important;
+}
+
+.btn-success {
+    background-color: #c41e3a !important;
+    border-color: #c41e3a !important;
+    color: #fff !important;
+    font-weight: 600;
+}
+
+.btn-success:hover {
+    background-color: #a01830 !important;
+    border-color: #a01830 !important;
+}
+
+/* EMPTY STATE */
+.text-center i {
+    color: #c41e3a;
+}
+
+@media (max-width: 768px) {
     .glass-card {
-      padding: 20px;
+        padding: 20px;
     }
-  
+
     .glass-subcard {
-      flex-direction: column;
-      gap: 12px;
-      text-align: center;
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
     }
-  }
+}

@@ -4,9 +4,6 @@ from flask_app.controllers.usuarios import is_admin
 from flask_app.models.usuario import Usuario
 from flask_app.models.peluquero import Peluquero
 from flask_app.models.cita import Cita
-from flask_app.models.pedido import Pedido
-from flask_app.models.detalle_pedido import DetallePedido
-from flask_app.models.producto import Producto
 from flask_bcrypt import Bcrypt
 from flask import jsonify
 bcrypt = Bcrypt(app)
@@ -28,7 +25,6 @@ def dashboard_admin():
         "total_peluqueros": Peluquero.total(),
         "peluqueros_activos": Peluquero.total_activos(),
         "total_citas_hoy": Cita.hoy(),
-        "pedidos_pendientes": Pedido.pendientes(),
         "ultimas_citas": Cita.ultimas_admin(5)
     }
 
@@ -116,64 +112,3 @@ def admin_usuario_eliminar(id):
     Usuario.eliminar({"id": id})
     flash("Usuario eliminado correctamente", "success")
     return redirect('/admin/usuarios')
-
-# ADMIN – LISTA DE PEDIDOS
-
-
-@app.route('/admin/pedidos')
-def admin_pedidos():
-    if not is_admin():
-        return redirect('/login')
-
-    pedidos = Pedido.obtener_todos_con_usuario()
-
-    return render_template("admin_pedidos.html", pedidos=pedidos)
-
-# detalle pedidos desde el admin
-
-
-@app.route('/admin/pedidos/detalle/<int:id>')
-def admin_pedido_detalle(id):
-    if not is_admin():
-        return redirect('/login')
-
-    pedido = Pedido.obtener_por_id({"id": id})
-
-    detalles = DetallePedido.obtener_por_pedido({"pedido_id": id})
-
-    detalles_completos = []
-    for d in detalles:
-        producto = Producto.obtener_por_id({"id": d.producto_id})
-        detalles_completos.append({
-            "producto_nombre": producto.nombre if producto else "Producto eliminado",
-            "cantidad": d.cantidad,
-            "precio": d.precio,
-            "subtotal": d.cantidad * d.precio,
-            "imagen": producto.imagen if producto else "no-image.png"
-        })
-
-    return render_template(
-        "admin_pedido_detalle.html",
-        pedido=pedido,
-        detalles=detalles_completos
-    )
-    # --- ACTUALIZAR ESTADO DEL PEDIDO ---
-
-
-@app.post("/admin/pedidos/estado/<int:id>")
-def admin_cambiar_estado(id):
-    if not is_admin():
-        return jsonify({"error": "No autorizado"}), 403
-
-    data = request.get_json()
-    nuevo_estado = data.get("estado")
-
-    if not nuevo_estado:
-        return jsonify({"error": "Estado inválido"}), 400
-
-    Pedido.cambiar_estado({
-        "id": id,
-        "estado": nuevo_estado
-    })
-
-    return jsonify({"mensaje": "Estado actualizado correctamente", "estado": nuevo_estado})

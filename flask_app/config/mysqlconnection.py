@@ -6,7 +6,7 @@ class MySQLConnection:
     def __init__(self, db):
         connection = pymysql.connect(host='localhost',
                                      user='root',
-                                     password='',
+                                     password='root',
                                      db=db,
                                      charset='utf8mb4',
                                      cursorclass=pymysql.cursors.DictCursor,
@@ -16,10 +16,9 @@ class MySQLConnection:
     def query_db(self, query, data=None):
         with self.connection.cursor() as cursor:
             try:
-                query = cursor.mogrify(query, data)
-                print("Running Query:", query)
+                print("Running Query:", cursor.mogrify(query, data))
 
-                executable = cursor.execute(query, data)
+                cursor.execute(query, data)
                 if query.lower().find("insert") >= 0:
 
                     self.connection.commit()

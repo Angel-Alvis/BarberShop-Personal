@@ -35,7 +35,6 @@ class Cita:
         query = """
             SELECT c.*,
                    CONCAT(u.nombre, ' ', u.apellido) AS usuario_nombre,
-                   u.imagen AS usuario_imagen,
                    CONCAT(p.nombre, ' ', p.apellido) AS peluquero_nombre,
                    p.imagen AS peluquero_imagen
             FROM citas c
@@ -58,6 +57,15 @@ class Cita:
             ORDER BY c.fecha DESC, c.hora DESC;
         """
         return connectToMySQL(cls.db).query_db(query, data)
+
+    # Obtener cita por ID
+    @classmethod
+    def obtener_por_id(cls, data):
+        query = "SELECT * FROM citas WHERE id = %(id)s LIMIT 1;"
+        result = connectToMySQL(cls.db).query_db(query, data)
+        if result:
+            return cls(result[0])
+        return None
 
     # Crear cita
 

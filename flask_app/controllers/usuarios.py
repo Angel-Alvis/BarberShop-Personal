@@ -4,7 +4,6 @@ from flask_bcrypt import Bcrypt
 
 from flask_app.models.usuario import Usuario
 from flask_app.models.cita import Cita
-from flask_app.models.pedido import Pedido
 from flask_app.models.peluquero import Peluquero
 
 bcrypt = Bcrypt(app)
@@ -119,18 +118,13 @@ def dashboard_usuario():
     proxima_cita = Cita.proxima({"usuario_id": usuario_id})
     ultimas_citas = Cita.ultimas_usuario({"usuario_id": usuario_id})
 
-    pedidos_en_curso = Pedido.en_curso({"usuario_id": usuario_id})
-    ultimos_pedidos = Pedido.ultimos({"usuario_id": usuario_id})
-
     return render_template(
         "usuario.html",
         usuario=usuario,
         nombre=usuario.nombre.capitalize(),
         citas_pendientes=len(citas_pendientes_list),
         proxima_cita=proxima_cita,
-        ultimas_citas=ultimas_citas,
-        pedidos_en_curso=len(pedidos_en_curso),
-        ultimos_pedidos=ultimos_pedidos
+        ultimas_citas=ultimas_citas
     )
 
 

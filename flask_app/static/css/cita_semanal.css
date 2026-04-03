@@ -1,56 +1,56 @@
-/*
-    FONDO GENERAL
-*/
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
 body {
-    background: url('../img/fondousu.jpg') no-repeat center center fixed;
-    background-size: cover;
+    background: linear-gradient(135deg, #0a0a0a 0%, #141414 50%, #0a0a0a 100%);
     font-family: 'Poppins', sans-serif;
     color: #fff;
+    min-height: 100vh;
 }
 
-.top-navbar {
-    background: rgba(0,0,0,0.45);
+.admin-nav {
+    background: rgba(10, 10, 10, 0.9);
     padding: 15px 25px;
     backdrop-filter: blur(10px);
 }
-.btn-neon {
-    background: #00ff88;
-    color: #000;
-    border: none;
-    font-weight: bold;
-    box-shadow: 0 0 10px #00ff88;
-}
-.btn-neon:hover {
-    background: #00cc6a;
-    box-shadow: 0 0 15px #00ff88;
+
+h2 {
+    color: #fff;
+    font-weight: 700;
 }
 
+.btn-neon {
+    background: #c41e3a;
+    color: #fff;
+    border: none;
+    font-weight: 700;
+    transition: all 0.2s;
+}
+
+.btn-neon:hover {
+    background: #a01830;
+    box-shadow: 0 4px 15px rgba(196, 30, 58, 0.3);
+}
 
 .glass-card {
-    background: rgba(255, 255, 255, 0.08);
+    background: rgba(20, 20, 20, 0.9);
     backdrop-filter: blur(12px);
-    border-radius: 14px;
-    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
     color: white;
 }
 
-
 .shadow-neon {
-    border: 2px solid #00ff88;
-    box-shadow: 0 0 12px #00ff88;
+    border: 2px solid #c41e3a;
+    box-shadow: 0 0 12px rgba(196, 30, 58, 0.3);
 }
 
 .cita small,
 .cita-info small,
 .cita-card small {
-    color: #ffffff !important;
-    text-shadow: 0 0 6px #00ff88,
-                 0 0 12px #00ff88,
-                 0 0 18px #00ff88;
+    color: #ccc !important;
     font-weight: 500;
     letter-spacing: 0.3px;
 }
-
 
 .calendar-wrapper {
     display: flex;
@@ -62,15 +62,14 @@ body {
 
 .day-column {
     min-width: 200px;
-    background: rgba(0,0,0,0.45);
+    background: rgba(20, 20, 20, 0.9);
     padding: 18px;
-    border-radius: 12px;
-    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .day-title {
-    color: #00ff88;
-    text-shadow: 0 0 6px #00ff88;
+    color: #c41e3a;
     font-weight: bold;
     text-align: center;
     font-size: 20px;
@@ -79,10 +78,10 @@ body {
 .date-label {
     text-align: center;
     margin-bottom: 10px;
-    opacity: .85;
+    opacity: .7;
     font-size: 14px;
+    color: #999;
 }
-
 
 .hour {
     width: 100%;
@@ -95,22 +94,34 @@ body {
 }
 
 .available {
-    background: rgba(0,255,136,0.25);
-    border: 1px solid #00ff88;
+    background: rgba(196, 30, 58, 0.15);
+    border: 1px solid rgba(196, 30, 58, 0.5);
     color: #fff;
     cursor: pointer;
-    transition: 0.2s;
-}
-.available:hover {
-    background: #00ff88;
-    color: #000;
+    transition: all 0.2s;
 }
 
+.available:hover {
+    background: #c41e3a;
+    color: #fff;
+    box-shadow: 0 4px 15px rgba(196, 30, 58, 0.4);
+}
 
 .blocked {
-    background: rgba(255,0,0,0.35);
-    border: 1px solid red;
-    color: #ffbcbc;
+    background: rgba(100, 100, 100, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #666;
     cursor: not-allowed;
     font-weight: 500;
+}
+
+.btn-success {
+    background-color: #c41e3a !important;
+    border-color: #c41e3a !important;
+    color: #fff !important;
+    font-weight: 600;
+}
+
+.btn-success:hover {
+    background-color: #a01830 !important;
 }

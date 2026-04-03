@@ -1,70 +1,63 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- Bootstrap -->
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-    />
-    <link
-      rel="stylesheet"
-      href="{{ url_for('static', filename='css/styles.css') }}"
-    />
-    <!-- SweetAlert -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
-    <title>Login BarberShop</title>
+    <title>Login | BarberShop</title>
   </head>
+
   <body class="login-body">
     <div class="login-card">
-      <h3 class="text-center mb-4" style="font-weight: bold">Iniciar Sesión</h3>
+      <div class="text-center mb-4">
+        <h3 style="font-weight: 800; letter-spacing: 2px">BARBERSHOP</h3>
+        <p style="color: #c41e3a; font-size: 0.85rem; margin-top: -5px">Iniciar Sesion</p>
+      </div>
 
-      <!--mensaje switAlert -->
-      {% with mensajes = get_flashed_messages(with_categories=true) %} {% if
-      mensajes %}
-      <script>
-        document.addEventListener("DOMContentLoaded", function () {
+      {% with mensajes = get_flashed_messages(with_categories=true) %}
+        {% if mensajes %}
+        <script>
+          document.addEventListener("DOMContentLoaded", function () {
             {% for categoria, mensaje in mensajes %}
             Swal.fire({
-                icon: "{{ categoria }}",
-                title: "{{ mensaje }}",
-                confirmButtonColor: "#d4a017"
+              icon: "{{ categoria }}",
+              title: "{{ mensaje }}",
+              confirmButtonColor: "#c41e3a",
+              background: "#1a1a1a",
+              color: "#fff"
             });
             {% endfor %}
-        });
-      </script>
-      {% endif %} {% endwith %}
+          });
+        </script>
+        {% endif %}
+      {% endwith %}
 
       <form action="/login/procesar" method="POST">
         <div class="mb-3">
           <label>Email</label>
-          <input type="email" name="email" class="form-control" required />
+          <input type="email" name="email" class="form-control" placeholder="tucorreo@email.com" required />
         </div>
 
         <div class="mb-3">
-          <label>Contraseña</label>
-          <input
-            type="password"
-            name="password"
-            class="form-control"
-            required
-          />
+          <label>Contrasena</label>
+          <input type="password" name="password" class="form-control" placeholder="********" required />
         </div>
 
-        <button class="btn btn-primary w-100">Ingresar</button>
+        <button class="btn btn-primary w-100 mt-2">Ingresar</button>
       </form>
 
-      <hr class="text-light" />
+      <hr />
       <div class="text-center">
-        <b>¿No tienes cuenta?</b>
-        <a href="/registro" class="text-center d-block mt-2">
-          Regístrate aquí
-        </a>
+        <span style="color: #999">No tienes cuenta?</span>
+        <a href="/registro" class="d-block mt-1">Registrate aqui</a>
       </div>
     </div>
+
     <script src="{{ url_for('static', filename='js/login.js') }}"></script>
   </body>
 </html>
